@@ -54,7 +54,7 @@ function resetAll() {
   document.getElementById("returnStatus").value = "반납예정";
   document.getElementById("rentStatus").value = "대여예정";
 
-  const defaultCC = ["@dino.mater", "@click.me", "@jay.jjj", "@roy.00"];
+  const defaultCC = ["@dino.mater", "@jay.jjj", "@roy.00"];
   document.querySelectorAll('input[name="cc"]').forEach((cb) => {
     cb.checked = defaultCC.includes(cb.value);
   });
@@ -390,7 +390,7 @@ function generateText() {
 
   if (useSW || retireO || retireX || leave) {
     htmlLines.push(makeP(""));
-    htmlLines.push(makeP(`@dino.mater @click.me`));
+    htmlLines.push(makeP(`@dino.mater`));
 
     if (useSW) {
       htmlLines.push(
