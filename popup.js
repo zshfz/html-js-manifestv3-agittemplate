@@ -241,7 +241,9 @@ function resetAll() {
     "useOffice",
     "useHangul",
     "useSW",
-    "useLeave",
+    "useLeave1",
+    "useLeave2",
+    "useLeave3",
     "useRetireO",
     "useRetireX",
     "useMacReg", // 새로 추가
@@ -347,15 +349,28 @@ function syncLogic(changedId) {
     done.checked = false;
   }
 
+  // 휴직/퇴사 옵션끼리 중복 선택 방지
+  const statusIds = ["useLeave1", "useLeave2", "useLeave3", "useRetireO", "useRetireX"];
+  if (statusIds.includes(changedId) && document.getElementById(changedId).checked) {
+    statusIds.forEach((id) => {
+      if (id !== changedId) document.getElementById(id).checked = false;
+    });
+  }
+
+  // 퇴사(이관O) 또는 휴직(90일 초과, 이관O) 체크 시 이관 대상자 입력창 표시
+  const showReceiverInput =
+    document.getElementById("useRetireO").checked ||
+    document.getElementById("useLeave3").checked;
+
   document
     .getElementById("retireOInput")
-    .classList.toggle("hidden", !document.getElementById("useRetireO").checked);
+    .classList.toggle("hidden", !showReceiverInput);
   document
     .getElementById("swInput")
     .classList.toggle("hidden", !document.getElementById("useSW").checked);
   document
     .getElementById("outOfStockInput")
-    .classList.toggle("hidden", !document.getElementById("useOutOfStock").checked);  
+    .classList.toggle("hidden", !document.getElementById("useOutOfStock").checked);
 }
 
 function escapeHtml(text) {
@@ -555,16 +570,19 @@ function generateText() {
 
   const retireO = document.getElementById("useRetireO").checked;
   const retireX = document.getElementById("useRetireX").checked;
-  const leave = document.getElementById("useLeave").checked;
+  const leave1 = document.getElementById("useLeave1").checked;
+  const leave2 = document.getElementById("useLeave2").checked;
+  const leave3 = document.getElementById("useLeave3").checked;
+  const isLeave = leave1 || leave2 || leave3;
   const useSW = document.getElementById("useSW").checked;
 
-  if (retireO || retireX || leave) {
+  if (retireO || retireX || isLeave) {
     htmlLines.push(makeP(""));
-    htmlLines.push(makeP(`반납이유 : ${leave ? "휴직" : "퇴사"}`));
+    htmlLines.push(makeP(`반납이유 : ${isLeave ? "휴직" : "퇴사"}`));
     htmlLines.push(makeP(`신청자 : ${targetMention}`));
   }
 
-  if (useSW || retireO || retireX || leave) {
+  if (useSW || retireO || retireX || isLeave) {
     htmlLines.push(makeP(""));
     htmlLines.push(makeP(`@dino.mater`));
 
@@ -579,9 +597,10 @@ function generateText() {
       htmlLines.push(makeP(""));
     }
 
-    htmlLines.push(makeP(`SLACK 비활성화 부탁드립니다.`));
+    htmlLines.push(makeP(`카카오워크 비활성화 부탁드립니다.`));
+    htmlLines.push(makeP(`SLACK 비활성화 완료`));
 
-    if (retireO) {
+    if (retireO || leave3) {
       htmlLines.push(
         makeP(
           `WorkSpace 이관 필요 ${targetMention} -&gt; @${escapeHtml(document.getElementById("receiverId").value || "이관대상")}`,
@@ -589,8 +608,10 @@ function generateText() {
       );
     } else if (retireX || useSW) {
       htmlLines.push(makeP(`WorkSpace 이관 필요 없음, 계정 삭제 완료`));
-    } else if (leave) {
+    } else if (leave1) {
       htmlLines.push(makeP(`구글 계정 일시정지 완료`));
+    } else if (leave2) {
+      htmlLines.push(makeP(`구글 계정 삭제 완료`));
     }
 
     htmlLines.push(
