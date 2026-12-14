@@ -1,3 +1,142 @@
+// ==========================================
+// [통합] MAC 등록기 기능 (팝업 패널 제어용)
+// ==========================================
+
+// 1) 자산관리 시스템 페이지에서 MAC 정보 복사 실행
+async function runMacCopy(btnElement) {
+  let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab.url.includes("asset.kakaomobility.com")) {
+    showButtonFeedback(btnElement, "❌ 자산관리 페이지가 아닙니다", true);
+    return;
+  }
+
+  chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    func: () => {
+      // (기존 copyAssetData 로직을 브라우저 탭 내에서 실행하도록 캡슐화)
+      const ths = Array.from(document.querySelectorAll("th"));
+      const getVal = (name) => {
+        const th = ths.find((t) => t.textContent.trim() === name);
+        return th && th.nextElementSibling ? th.nextElementSibling.textContent.trim() : "";
+      };
+
+      let userId = "";
+      const userTh = ths.find((t) => t.textContent.trim() === "사용자");
+      if (userTh && userTh.nextElementSibling) {
+        const txtEl = userTh.nextElementSibling.querySelector(".txt_user");
+        const rawUser = txtEl ? txtEl.textContent : userTh.nextElementSibling.textContent;
+        const userIdMatch = rawUser.match(/([a-zA-Z0-9._-]+)\s*\(/);
+        userId = userIdMatch ? userIdMatch[1] : rawUser.split("(")[0].trim();
+      }
+
+      const macAddress = getVal("무선 Mac 주소");
+      const assetCode = getVal("자산 코드");
+      const deviceName = getVal("품명");
+
+      if (!macAddress || macAddress === "-") {
+        return { error: "무선 Mac 주소가 없습니다." };
+      }
+
+      const tsvData = ["", userId, macAddress, deviceName, "", "", "", "", assetCode].join("\t");
+      return { success: true, data: tsvData };
+    }
+  }, async (results) => {
+    const res = results?.[0]?.result;
+    if (res?.error) {
+      showButtonFeedback(btnElement, `❌ ${res.error}`, true);
+    } else if (res?.success) {
+      await navigator.clipboard.writeText(res.data);
+      showButtonFeedback(btnElement, "✅ MAC 데이터 복사 완료!");
+    } else {
+      showButtonFeedback(btnElement, "❌ 추출 실패 (DOM 구조 확인)", true);
+    }
+  });
+}
+
+// 2) MI9 MAC 등록 페이지에 폼 자동 채우기 실행
+async function runMacFill(deviceType, btnElement) {
+  let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab.url.includes("mi9.onkakao.net/mac/family/create")) {
+    showButtonFeedback(btnElement, "❌ MAC 등록 페이지가 아닙니다", true);
+    return;
+  }
+
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text.trim()) {
+      showButtonFeedback(btnElement, "❌ 클립보드가 비어있습니다", true);
+      return;
+    }
+
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: async (clipboardText, type) => {
+        // (기존 fillMacForm 로직 캡슐화)
+        const setInputValue = (input, value) => {
+          if (!input || value === undefined || value === null) return;
+          input.focus();
+          const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+          if (nativeSetter) {
+            nativeSetter.call(input, value);
+          } else {
+            input.value = value;
+          }
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+
+        const selectDropdown = async (titleText, optionText) => {
+          const cols = Array.from(document.querySelectorAll(".default-layout__col"));
+          const titleCol = cols.find((col) => col.textContent.trim() === titleText);
+          if (!titleCol) return;
+          const inputCol = titleCol.nextElementSibling;
+          if (!inputCol) return;
+          const toggleBtn = inputCol.querySelector(".item-select__toggle");
+          if (toggleBtn) {
+            toggleBtn.click();
+            await new Promise((r) => setTimeout(r, 150));
+            const options = Array.from(inputCol.querySelectorAll(".item-select__link"));
+            const targetOption = options.find((opt) => opt.textContent.trim().toUpperCase() === optionText.toUpperCase());
+            if (targetOption) targetOption.click();
+          }
+        };
+
+        const lines = clipboardText.split(/\r?\n/).filter(line => line.trim() !== "");
+        const cols = lines[0].split("\t").map(c => c.trim());
+
+        setInputValue(document.querySelector('input[name="macAddress"]'), cols[2] || "");
+        
+        let assetNo = cols[8] || "";
+        if (assetNo.toLowerCase() === "x") assetNo = "";
+        setInputValue(document.querySelector('input[name="assetNumber"]'), assetNo);
+        
+        setInputValue(document.querySelector('input[name="deviceName"]'), cols[3] || "");
+
+        const userInput = document.querySelector('input[placeholder*="사용자 아이디"]');
+        if (userInput) {
+          setInputValue(userInput, cols[1] || "");
+          userInput.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }));
+        }
+
+        await selectDropdown("단말기 타입", type);
+        await selectDropdown("인증 타입", "업무망");
+
+        const wirelessRadio = document.querySelector('input[type="radio"][value="WIRELESS"]');
+        if (wirelessRadio) {
+          wirelessRadio.click();
+          wirelessRadio.checked = true;
+          wirelessRadio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      },
+      args: [text, deviceType]
+    });
+    
+    showButtonFeedback(btnElement, "✅ 폼 입력 완료!");
+  } catch (err) {
+    showButtonFeedback(btnElement, "❌ 오류 발생", true);
+  }
+}
+
 const MSGS = {
   office:
     "오피스 라이선스 지급 드렸습니다. <a href='https://www.office.com/' target='_blank'>https://www.office.com/</a> 에서 오피스 다운로드 후 본인계정@kakaomobility.com 계정으로 로그인 하신뒤 OKTA 인증 후 사용 바랍니다.",
@@ -35,6 +174,42 @@ document.addEventListener("DOMContentLoaded", () => {
   document
     .getElementById("scrapeCodeBtn")
     .addEventListener("click", (e) => runScraper("codeOnly", e.target));
+
+  document.getElementById("macCopyBtn").addEventListener("click", (e) => runMacCopy(e.target));
+  document.getElementById("macFillMobileBtn").addEventListener("click", (e) => runMacFill("MOBILE PHONE", e.target));
+  document.getElementById("macFillPcBtn").addEventListener("click", (e) => runMacFill("PC", e.target));
+
+
+// 👇 탭 전환 이벤트 추가 👇
+  const tabBtnAgit = document.getElementById("tabBtnAgit");
+  const tabBtnMac = document.getElementById("tabBtnMac");
+  const tabContentAgit = document.getElementById("tabContentAgit");
+  const tabContentMac = document.getElementById("tabContentMac");
+
+  function switchTab(activeTab) {
+    if (activeTab === "agit") {
+      tabContentAgit.classList.remove("hidden");
+      tabContentMac.classList.add("hidden");
+
+      tabBtnAgit.classList.add("text-gray-900", "border-b-2", "border-gray-900", "bg-white");
+      tabBtnAgit.classList.remove("text-gray-400");
+
+      tabBtnMac.classList.remove("text-gray-900", "border-b-2", "border-gray-900", "bg-white");
+      tabBtnMac.classList.add("text-gray-400");
+    } else {
+      tabContentMac.classList.remove("hidden");
+      tabContentAgit.classList.add("hidden");
+
+      tabBtnMac.classList.add("text-gray-900", "border-b-2", "border-gray-900", "bg-white");
+      tabBtnMac.classList.remove("text-gray-400");
+
+      tabBtnAgit.classList.remove("text-gray-900", "border-b-2", "border-gray-900", "bg-white");
+      tabBtnAgit.classList.add("text-gray-400");
+    }
+  }
+
+  tabBtnAgit.addEventListener("click", () => switchTab("agit"));
+  tabBtnMac.addEventListener("click", () => switchTab("mac"));
 
   generateText();
 });

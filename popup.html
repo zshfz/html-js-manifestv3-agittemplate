@@ -9,7 +9,7 @@
     />
     <style>
       body {
-        width: 600px; /* 3단 뷰를 위해 너비를 살짝 넓혔습니다 */
+        width: 600px;
         padding: 15px;
       }
       .animate-fade-in {
@@ -52,332 +52,394 @@
     <div
       class="max-w-4xl mx-auto bg-white shadow-2xl rounded-2xl overflow-hidden border border-gray-200"
     >
+      <!-- 헤더 -->
       <div class="bg-gray-800 p-4 text-white flex justify-between items-center">
         <h1 class="text-lg font-bold tracking-tighter text-gray-300 underline">
-          아지트 글 템플릿
+          서비스데스크 마스터
         </h1>
-        <span>made by jm.zshfz</span>
+        <span class="text-xs text-gray-400">made by jm.zshfz</span>
       </div>
 
-      <div class="bg-yellow-50 p-3 border-b border-yellow-200 flex gap-2">
-        <span
-          class="text-xs font-bold text-yellow-800 self-center whitespace-nowrap"
-          >자산 복사기:</span
-        >
+      <!-- 탭 네비게이션 -->
+      <div class="flex border-b border-gray-200 bg-gray-50">
         <button
-          id="scrapeBothBtn"
-          class="flex-1 bg-white border border-yellow-300 text-yellow-800 text-xs py-1.5 rounded shadow-sm hover:bg-yellow-100 font-bold transition"
+          id="tabBtnAgit"
+          class="flex-1 py-3 text-sm font-bold text-gray-900 border-b-2 border-gray-900 bg-white transition"
         >
-          품명/자산코드 복사
+          📝 아지트 글 템플릿
         </button>
         <button
-          id="scrapeCodeBtn"
-          class="flex-1 bg-white border border-yellow-300 text-yellow-800 text-xs py-1.5 rounded shadow-sm hover:bg-yellow-100 font-bold transition"
+          id="tabBtnMac"
+          class="flex-1 py-3 text-sm font-bold text-gray-400 hover:text-gray-700 transition"
         >
-          자산코드만 복사
+          🌐 MAC 등록 마스터
         </button>
       </div>
 
-      <div class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1 font-mono"
-            >@TARGET_ID</label
+      <!-- ========================================== -->
+      <!-- TAB 1: 아지트 글 템플릿 영역 -->
+      <!-- ========================================== -->
+      <div id="tabContentAgit">
+        <div class="bg-yellow-50 p-3 border-b border-yellow-200 flex gap-2">
+          <span
+            class="text-xs font-bold text-yellow-800 self-center whitespace-nowrap"
+            >자산 복사기:</span
           >
-          <input
-            type="text"
-            id="targetId"
-            placeholder="아이디 입력"
-            class="w-full p-3 bg-gray-50 border-2 border-gray-200 rounded-xl outline-none"
-          />
+          <button
+            id="scrapeBothBtn"
+            class="flex-1 bg-white border border-yellow-300 text-yellow-800 text-xs py-1.5 rounded shadow-sm hover:bg-yellow-100 font-bold transition"
+          >
+            품명/자산코드 복사
+          </button>
+          <button
+            id="scrapeCodeBtn"
+            class="flex-1 bg-white border border-yellow-300 text-yellow-800 text-xs py-1.5 rounded shadow-sm hover:bg-yellow-100 font-bold transition"
+          >
+            자산코드만 복사
+          </button>
         </div>
 
-        <div>
-          <div class="flex justify-between items-end mb-1">
-            <label class="text-xs font-bold text-gray-700 font-mono italic"
-              >CC SELECTION</label
+        <div class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 font-mono"
+              >@TARGET_ID</label
             >
+            <input
+              type="text"
+              id="targetId"
+              placeholder="아이디 입력"
+              class="w-full p-3 bg-gray-50 border-2 border-gray-200 rounded-xl outline-none"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-end mb-1">
+              <label class="text-xs font-bold text-gray-700 font-mono italic"
+                >CC SELECTION</label
+              >
+              <button
+                id="uncheckBtn"
+                class="text-[10px] text-red-500 border border-red-200 px-1 py-0.5 rounded bg-red-50 text-xs"
+              >
+                전체 해제
+              </button>
+            </div>
+            <div
+              class="flex flex-wrap gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200"
+            >
+              <label class="inline-flex items-center gap-1.5"
+                ><input
+                  type="checkbox"
+                  name="cc"
+                  value="@dino.mater"
+                  checked
+                  class="w-4 h-4"
+                /><span class="text-xs font-medium text-gray-600"
+                  >@dino.mater</span
+                ></label
+              >
+              <label class="inline-flex items-center gap-1.5"
+                ><input
+                  type="checkbox"
+                  name="cc"
+                  value="@click.me"
+                  class="w-4 h-4"
+                /><span class="text-xs font-medium text-gray-600"
+                  >@click.me</span
+                ></label
+              >
+              <label class="inline-flex items-center gap-1.5"
+                ><input
+                  type="checkbox"
+                  name="cc"
+                  value="@jay.jjj"
+                  checked
+                  class="w-4 h-4"
+                /><span class="text-xs font-medium text-gray-600"
+                  >@jay.jjj</span
+                ></label
+              >
+              <label class="inline-flex items-center gap-1.5"
+                ><input
+                  type="checkbox"
+                  name="cc"
+                  value="@roy.00"
+                  checked
+                  class="w-4 h-4"
+                /><span class="text-xs font-medium text-gray-600"
+                  >@roy.00</span
+                ></label
+              >
+              <label class="inline-flex items-center gap-1.5"
+                ><input
+                  type="checkbox"
+                  name="cc"
+                  value="@cloi.c"
+                  class="w-4 h-4"
+                /><span class="text-xs font-medium text-gray-600"
+                  >@cloi.c</span
+                ></label
+              >
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 font-mono"
+              >MESSAGE</label
+            >
+            <textarea
+              id="middleMsg"
+              rows="2"
+              class="w-full p-3 bg-gray-50 border-2 border-gray-200 rounded-xl outline-none"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label
+              class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 flex items-center gap-2 cursor-pointer"
+              ><input
+                type="checkbox"
+                id="useLaptopGivePlan"
+                class="w-4 h-4"
+              /><span class="text-indigo-900 font-bold whitespace-nowrap"
+                >💻 노트북 교체자 지급예정</span
+              ></label
+            >
+            <label
+              class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 flex items-center gap-2 cursor-pointer"
+              ><input
+                type="checkbox"
+                id="useLaptopGiveDone"
+                class="w-4 h-4"
+              /><span class="text-indigo-900 font-bold whitespace-nowrap"
+                >💻 노트북 교체자 지급완료</span
+              ></label
+            >
+            <label
+              class="bg-green-50 p-3 rounded-xl border border-green-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useSurvey" class="w-4 h-4" /><span
+                class="text-green-900 font-bold whitespace-nowrap"
+                >📝 노트북 교체자 사내매각 설문</span
+              ></label
+            >
+            <label
+              class="bg-blue-50 p-3 rounded-xl border border-blue-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useOffice" class="w-4 h-4" /><span
+                class="text-blue-900 font-bold"
+                >🏢 오피스</span
+              ></label
+            >
+            <label
+              class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useHangul" class="w-4 h-4" /><span
+                class="text-yellow-900 font-bold"
+                >📄 한글</span
+              ></label
+            >
+            <label
+              class="bg-purple-50 p-3 rounded-xl border border-purple-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useSW" class="w-4 h-4" /><span
+                class="text-purple-900 font-bold"
+                >💿 SW 회수</span
+              ></label
+            >
+            <label
+              class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useLeave" class="w-4 h-4" /><span
+                class="text-gray-900 font-bold"
+                >🏖️ 휴직</span
+              ></label
+            >
+            <label
+              class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useRetireO" class="w-4 h-4" /><span
+                class="text-gray-900 font-bold"
+                >🏃 퇴사(이관O)</span
+              ></label
+            >
+            <label
+              class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useRetireX" class="w-4 h-4" /><span
+                class="text-gray-900 font-bold"
+                >🏃 퇴사(이관X)</span
+              ></label
+            >
+            <label
+              class="bg-blue-50 p-3 rounded-xl border border-blue-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useMacReg" class="w-4 h-4" /><span
+                class="text-blue-900 font-bold"
+                >🌐 맥등록</span
+              ></label
+            >
+            <label
+              class="bg-green-50 p-3 rounded-xl border border-green-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useGive" class="w-4 h-4" /><span
+                class="text-green-900 font-bold"
+                >📦 지급</span
+              ></label
+            >
+            <label
+              class="bg-orange-50 p-3 rounded-xl border border-orange-200 flex items-center gap-2 cursor-pointer"
+              ><input type="checkbox" id="useReturn" class="w-4 h-4" /><span
+                class="text-orange-900 font-bold"
+                >🔙 반납</span
+              ></label
+            >
+            <label
+              class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center gap-2 cursor-pointer col-span-2"
+              ><input type="checkbox" id="useOutOfStock" class="w-4 h-4" /><span
+                class="text-red-900 font-bold"
+                >🚨 재고 없음</span
+              ></label
+            >
+          </div>
+
+          <div id="dynamicInputs" class="space-y-2">
+            <div id="retireOInput" class="hidden animate-fade-in">
+              <input
+                type="text"
+                id="receiverId"
+                placeholder="GWS 이관 받을 사람 ID (예: euler.calc)"
+                class="w-full p-3 border-2 border-orange-200 rounded-xl outline-none text-xs"
+              />
+            </div>
+            <div id="swInput" class="hidden animate-fade-in">
+              <textarea
+                id="swInfo"
+                rows="2"
+                placeholder="회수 소프트웨어 정보"
+                class="w-full p-3 border-2 border-purple-200 rounded-xl outline-none text-xs"
+              ></textarea>
+            </div>
+            <div id="outOfStockInput" class="hidden animate-fade-in">
+              <input
+                type="text"
+                id="outOfStockItem"
+                placeholder="재고가 없는 품목 입력 (예: 무선 마우스)"
+                class="w-full p-3 border-2 border-red-200 rounded-xl outline-none text-xs"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="grid grid-cols-3 gap-2">
+            <div
+              class="bg-green-50 p-2 rounded-xl border border-green-100 flex flex-col"
+            >
+              <select
+                id="giveStatus"
+                class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
+              >
+                <option value="지급예정">지급예정</option>
+                <option value="지급완료">지급완료</option>
+              </select>
+              <textarea
+                id="giveInfo"
+                rows="3"
+                placeholder="지급 장비 입력"
+                class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
+              ></textarea>
+            </div>
+            <div
+              class="bg-red-50 p-2 rounded-xl border border-red-100 flex flex-col"
+            >
+              <select
+                id="returnStatus"
+                class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
+              >
+                <option value="반납예정">반납예정</option>
+                <option value="반납완료">반납완료</option>
+                <option value="반납완료 & 매각대기">반납완료 & 매각대기</option>
+                <option value="반납완료 & 폐기">반납완료 & 폐기</option>
+              </select>
+              <textarea
+                id="returnInfo"
+                rows="3"
+                placeholder="반납 장비 입력"
+                class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
+              ></textarea>
+            </div>
+            <div
+              class="bg-purple-50 p-2 rounded-xl border border-purple-100 flex flex-col"
+            >
+              <select
+                id="rentStatus"
+                class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
+              >
+                <option value="대여예정">대여예정</option>
+                <option value="대여완료">대여완료</option>
+              </select>
+              <textarea
+                id="rentInfo"
+                rows="3"
+                placeholder="대여 장비 입력"
+                class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-4 gap-2">
             <button
-              id="uncheckBtn"
-              class="text-[10px] text-red-500 border border-red-200 px-1 py-0.5 rounded bg-red-50 text-xs"
+              id="copyBtn"
+              class="col-span-3 bg-gray-800 text-white py-3 rounded-xl hover:bg-black font-bold text-sm transition-colors duration-200"
             >
-              전체 해제
+              📋 템플릿 전체 복사하기
+            </button>
+            <button
+              id="resetBtn"
+              class="col-span-1 bg-white border-2 border-gray-200 text-gray-500 py-3 rounded-xl hover:bg-gray-100 font-bold text-sm transition-colors duration-200"
+            >
+              🔄 초기화
             </button>
           </div>
+
           <div
-            class="flex flex-wrap gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200"
-          >
-            <label class="inline-flex items-center gap-1.5"
-              ><input
-                type="checkbox"
-                name="cc"
-                value="@dino.mater"
-                checked
-                class="w-4 h-4"
-              /><span class="text-xs font-medium text-gray-600"
-                >@dino.mater</span
-              ></label
-            >
-            <label class="inline-flex items-center gap-1.5"
-              ><input
-                type="checkbox"
-                name="cc"
-                value="@click.me"
-                class="w-4 h-4"
-              /><span class="text-xs font-medium text-gray-600"
-                >@click.me</span
-              ></label
-            >
-            <label class="inline-flex items-center gap-1.5"
-              ><input
-                type="checkbox"
-                name="cc"
-                value="@jay.jjj"
-                checked
-                class="w-4 h-4"
-              /><span class="text-xs font-medium text-gray-600"
-                >@jay.jjj</span
-              ></label
-            >
-            <label class="inline-flex items-center gap-1.5"
-              ><input
-                type="checkbox"
-                name="cc"
-                value="@roy.00"
-                checked
-                class="w-4 h-4"
-              /><span class="text-xs font-medium text-gray-600"
-                >@roy.00</span
-              ></label
-            >
-            <label class="inline-flex items-center gap-1.5"
-              ><input
-                type="checkbox"
-                name="cc"
-                value="@cloi.c"
-                class="w-4 h-4"
-              /><span class="text-xs font-medium text-gray-600"
-                >@cloi.c</span
-              ></label
-            >
-          </div>
+            id="resultArea"
+            class="w-full p-4 bg-gray-900 text-green-400 font-mono text-xs rounded-xl overflow-y-auto h-32 break-words mt-2"
+          ></div>
         </div>
+      </div>
 
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1 font-mono"
-            >MESSAGE</label
-          >
-          <textarea
-            id="middleMsg"
-            rows="2"
-            class="w-full p-3 bg-gray-50 border-2 border-gray-200 rounded-xl outline-none"
-          ></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <label
-            class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 flex items-center gap-2 cursor-pointer"
-            ><input
-              type="checkbox"
-              id="useLaptopGivePlan"
-              class="w-4 h-4"
-            /><span class="text-indigo-900 font-bold whitespace-nowrap"
-              >💻 노트북 교체자 지급예정</span
-            ></label
-          >
-          <label
-            class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 flex items-center gap-2 cursor-pointer"
-            ><input
-              type="checkbox"
-              id="useLaptopGiveDone"
-              class="w-4 h-4"
-            /><span class="text-indigo-900 font-bold whitespace-nowrap"
-              >💻 노트북 교체자 지급완료</span
-            ></label
-          >
-          <label
-            class="bg-green-50 p-3 rounded-xl border border-green-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useSurvey" class="w-4 h-4" /><span
-              class="text-green-900 font-bold whitespace-nowrap"
-              >📝 노트북 교체자 사내매각 설문</span
-            ></label
-          >
-          <label
-            class="bg-blue-50 p-3 rounded-xl border border-blue-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useOffice" class="w-4 h-4" /><span
-              class="text-blue-900 font-bold"
-              >🏢 오피스</span
-            ></label
-          >
-          <label
-            class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useHangul" class="w-4 h-4" /><span
-              class="text-yellow-900 font-bold"
-              >📄 한글</span
-            ></label
-          >
-          <label
-            class="bg-purple-50 p-3 rounded-xl border border-purple-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useSW" class="w-4 h-4" /><span
-              class="text-purple-900 font-bold"
-              >💿 SW 회수</span
-            ></label
-          >
-          <label
-            class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useLeave" class="w-4 h-4" /><span
-              class="text-gray-900 font-bold"
-              >🏖️ 휴직</span
-            ></label
-          >
-          <label
-            class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useRetireO" class="w-4 h-4" /><span
-              class="text-gray-900 font-bold"
-              >🏃 퇴사(이관O)</span
-            ></label
-          >
-          <label
-            class="bg-gray-200 p-3 rounded-xl border border-gray-300 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useRetireX" class="w-4 h-4" /><span
-              class="text-gray-900 font-bold"
-              >🏃 퇴사(이관X)</span
-            ></label
-          >
-          <label
-            class="bg-blue-50 p-3 rounded-xl border border-blue-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useMacReg" class="w-4 h-4" /><span
-              class="text-blue-900 font-bold"
-              >🌐 맥등록</span
-            ></label
-          >
-          <label
-            class="bg-green-50 p-3 rounded-xl border border-green-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useGive" class="w-4 h-4" /><span
-              class="text-green-900 font-bold"
-              >📦 지급</span
-            ></label
-          >
-          <label
-            class="bg-orange-50 p-3 rounded-xl border border-orange-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useReturn" class="w-4 h-4" /><span
-              class="text-orange-900 font-bold"
-              >🔙 반납</span
-            ></label
-          >
-          <label
-            class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center gap-2 cursor-pointer"
-            ><input type="checkbox" id="useOutOfStock" class="w-4 h-4" /><span
-              class="text-red-900 font-bold"
-              >📦 재고 없음</span
-            ></label
-          >
-        </div>
-
-        <div id="dynamicInputs" class="space-y-2">
-          <div id="retireOInput" class="hidden animate-fade-in">
-            <input
-              type="text"
-              id="receiverId"
-              placeholder="GWS 이관 받을 사람 ID (예: euler.calc)"
-              class="w-full p-3 border-2 border-orange-200 rounded-xl outline-none text-xs"
-            />
+      <!-- ========================================== -->
+      <!-- TAB 2: MAC 등록 마스터 영역 -->
+      <!-- ========================================== -->
+      <div id="tabContentMac" class="hidden p-6 space-y-5">
+        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-sm font-bold text-blue-900">STEP 1. 데이터 추출</span>
+            <span class="text-[11px] text-blue-700 bg-blue-100 px-2 py-0.5 rounded font-mono">asset.kakaomobility.com</span>
           </div>
-          <div id="swInput" class="hidden animate-fade-in">
-            <textarea
-              id="swInfo"
-              rows="2"
-              placeholder="회수 소프트웨어 정보"
-              class="w-full p-3 border-2 border-purple-200 rounded-xl outline-none text-xs"
-            ></textarea>
-          </div>
-          <div id="outOfStockInput" class="hidden animate-fade-in">
-            <input
-              type="text"
-              id="outOfStockItem"
-              placeholder="재고가 없는 품목 입력 (예: 무선 마우스)"
-              class="w-full p-3 border-2 border-red-200 rounded-xl outline-none text-xs"
-            />
-          </div>
-        </div>
-
-        <hr />
-
-        <div class="grid grid-cols-3 gap-2">
-          <div
-            class="bg-green-50 p-2 rounded-xl border border-green-100 flex flex-col"
-          >
-            <select
-              id="giveStatus"
-              class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
-            >
-              <option value="지급예정">지급예정</option>
-              <option value="지급완료">지급완료</option>
-            </select>
-            <textarea
-              id="giveInfo"
-              rows="3"
-              placeholder="지급 장비 입력"
-              class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
-            ></textarea>
-          </div>
-          <div
-            class="bg-red-50 p-2 rounded-xl border border-red-100 flex flex-col"
-          >
-            <select
-              id="returnStatus"
-              class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
-            >
-              <option value="반납예정">반납예정</option>
-              <option value="반납완료">반납완료</option>
-              <option value="반납완료 & 매각대기">반납완료 & 매각대기</option>
-              <option value="반납완료 & 폐기">반납완료 & 폐기</option>
-              
-            </select>
-            <textarea
-              id="returnInfo"
-              rows="3"
-              placeholder="반납 장비 입력"
-              class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
-            ></textarea>
-          </div>
-          <div
-            class="bg-purple-50 p-2 rounded-xl border border-purple-100 flex flex-col"
-          >
-            <select
-              id="rentStatus"
-              class="w-full text-xs font-bold bg-white border rounded mb-2 outline-none p-1"
-            >
-              <option value="대여예정">대여예정</option>
-              <option value="대여완료">대여완료</option>
-            </select>
-            <textarea
-              id="rentInfo"
-              rows="3"
-              placeholder="대여 장비 입력"
-              class="w-full p-2 text-xs border rounded outline-none flex-1 resize-none"
-            ></textarea>
-          </div>
-        </div>
-
-        <div class="mt-4 grid grid-cols-4 gap-2">
+          <p class="text-xs text-blue-800">자산 상세 페이지에서 사용자 아이디, 무선 MAC 주소, 자산 코드를 클립보드로 복사합니다.</p>
           <button
-            id="copyBtn"
-            class="col-span-3 bg-gray-800 text-white py-3 rounded-xl hover:bg-black font-bold text-sm transition-colors duration-200"
+            id="macCopyBtn"
+            class="w-full bg-blue-600 text-white text-sm py-3 rounded-xl shadow hover:bg-blue-700 font-bold transition mt-1"
           >
-            📋 템플릿 전체 복사하기
-          </button>
-          <button
-            id="resetBtn"
-            class="col-span-1 bg-white border-2 border-gray-200 text-gray-500 py-3 rounded-xl hover:bg-gray-100 font-bold text-sm transition-colors duration-200"
-          >
-            🔄 초기화
+            📤 MAC 등록용 데이터 복사하기
           </button>
         </div>
 
-        <div
-          id="resultArea"
-          class="w-full p-4 bg-gray-900 text-green-400 font-mono text-xs rounded-xl overflow-y-auto h-32 break-words mt-2"
-        ></div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-sm font-bold text-gray-900">STEP 2. 등록 폼 자동완성</span>
+            <span class="text-[11px] text-gray-600 bg-gray-200 px-2 py-0.5 rounded font-mono">mi9.onkakao.net/mac/family/create</span>
+          </div>
+          <p class="text-xs text-gray-600">복사된 데이터(또는 구글 시트 행 복사)를 단말기 타입에 맞게 자동으로 채웁니다.</p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button
+              id="macFillMobileBtn"
+              class="bg-yellow-400 text-gray-900 text-sm py-3.5 rounded-xl shadow hover:bg-yellow-500 font-bold transition"
+            >
+              📱 모바일 채우기
+            </button>
+            <button
+              id="macFillPcBtn"
+              class="bg-gray-800 text-white text-sm py-3.5 rounded-xl shadow hover:bg-black font-bold transition"
+            >
+              💻 PC 채우기
+            </button>
+          </div>
+        </div>
       </div>
     </div>
     <script src="popup.js"></script>

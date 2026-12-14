@@ -1,10 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "아지트 템플릿 마스터",
-  "version": "1.0",
-  "description": "아지트 글 템플릿 생성",
-  "permissions": ["activeTab", "scripting", "sidePanel"],
-  "host_permissions": ["<all_urls>"],
+  "name": "서비스데스크 마스터 (아지트 & MAC)",
+  "version": "2.0",
+  "description": "아지트 글 템플릿 생성 및 MAC 등록 원클릭 자동완성",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.kakaomobility.com/*",
+    "https://*.onkakao.net/*"
+  ],
   "side_panel": {
     "default_path": "popup.html"
   },
